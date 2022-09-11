@@ -17,4 +17,4 @@ This file contains information about each sample. Here are some important facts 
 
 Example of a part of a file:
 
-![sample-annots.png](/images/2336156214-sample-annots.png){width=400 height=300}
+[[/images/2336156214-sample-annots.png]]{width=400 height=300}

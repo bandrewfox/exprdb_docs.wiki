@@ -17,4 +17,4 @@ Note that many of these rules can be skipped at first with the expression matrix
 
 Here is a the upper right corner of an example file:
 
-![expr-file.png](/images/2964990987-expr-file.png)
+[[/images/2964990987-expr-file.png]]

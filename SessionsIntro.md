@@ -12,25 +12,25 @@ A dataset session is a directory on the server which holds a collection of files
 
 To view all the sessions, click the "Settings" link in the upper right of every page:
 
-![image3.png](/images/3238882845-image3.png)
+[[/images/3238882845-image3.png]]
 
 Then click the "Sessions" link:
 
-![image4.png](/images/1730743154-image4.png)
+[[/images/1730743154-image4.png]]
 
 To view a particular session, click the name of the session in the table (it will usually have a different name in this table than the series name that you see elsewhere in the app):
 
-![image5.png](/images/475143904-image5.png)
+[[/images/475143904-image5.png]]
 
 An alternate way to go to a particular session is to go to the Series/Dataset Details page and click the link to "session data":
 
-![image2.png](/images/2689349870-image2.png)
+[[/images/2689349870-image2.png]]
 
 ## Viewing Session Files
 
 Once you reach the main "wizard" page of a session which shows all the steps of the workflow, you can view all the files in the directory of the session by clicking the "View, Edit & Download Files" link on the right of the page. On the resulting page, all the registered files and additional files are listed with the most recent files at the top. Each file has some allowed actions.
 
-![image22b.png](/images/3967572232-image22b.png)
+[[/images/3967572232-image22b.png]]
 
 # Additional Information
 

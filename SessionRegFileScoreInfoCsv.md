@@ -8,7 +8,7 @@ The score_info.csv file has metadata about the scores which have been generated 
 
 Here is a tabular view of the csv file. We use a csv file since it is a metadata file and we use a tab delimited text file for the data files (e.g. the expression matrix and the score data files).
 
-![score_info.csv.png](/images/4116889338-score_info.csv.png)
+[[/images/4116889338-score_info.csv.png]]
 
 ## The column names and contents are: ##
 

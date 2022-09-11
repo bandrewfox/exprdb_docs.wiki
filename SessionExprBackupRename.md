@@ -2,7 +2,7 @@
 
 Here is a screenshot of the options for dealing with the backup and viewing all the session files:
 
-![file-functions.png](/images/2632135841-file-functions.png)
+[[/images/2632135841-file-functions.png]]
 
 # Expression file backups
 

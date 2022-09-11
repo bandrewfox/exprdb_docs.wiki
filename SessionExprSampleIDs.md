@@ -1,6 +1,6 @@
 [Home](Home) | [Expression Sessions](SessionExpression)
 
-![modify-samples-ids.png](/images/1072801920-modify-samples-ids.png)
+[[/images/1072801920-modify-samples-ids.png]]
 
 # Adjust Sample IDs
 

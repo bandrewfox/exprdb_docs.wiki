@@ -13,7 +13,7 @@ There are two types of expression sessions:
 
 Expression sessions have a [specified collection of registered files](SessionExprFiles) in order to constrain the data curation and loading process. Once the main files are loaded into the expression session, then you can pick from these main steps in the wizard:
 
-![image35.png](/images/489285353-image35.png)
+[[/images/489285353-image35.png]]
 
 # Modify Expression Matrix
 
