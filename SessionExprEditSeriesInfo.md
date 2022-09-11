@@ -1,9 +1,5 @@
 [Home](Home) | [Expression Sessions](SessionExpression)
 
-Contents:
-
-[TOC]
-
 # Edit Core Rows of Series Info
 
 The most important series metadata information can be edited in one form, accessed via the "Edit Series Info or Sample Annotations" link from the wizard page, and then by clicking the following link:

@@ -1,7 +1,5 @@
 [Home](Home)
 
-[TOC]
-
 # Dataset Sessions
 
 ## What are dataset sessions?

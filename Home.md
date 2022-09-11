@@ -1,4 +1,4 @@
-# Gene Atlas documentation wiki
+
 
 These collaborative docs will help the user, superuser and sysadmin to work with the Gene Atlas. Let's get started.
 
@@ -32,6 +32,3 @@ Here are the main types of Sessions:
 * [Feature info](SessionFeatures)
 * [Expression datasets](SessionExpression) (many more details in this link)
 
-## Other
-
-Did we forget anything? Here is a [TOC of all the pages](browse/).

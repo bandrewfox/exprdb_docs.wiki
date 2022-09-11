@@ -1,9 +1,5 @@
 [Home](Home)
 
-Contents:
-
-[TOC]
-
 # Expression Sessions Overview
 
 There are two types of expression sessions:
