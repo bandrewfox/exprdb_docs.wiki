@@ -1,4 +1,4 @@
-[Home](https://bitbucket.org/bandrewfox/exprdb_docs/wiki/Home) | [Expression Sessions](https://bitbucket.org/bandrewfox/exprdb_docs/wiki/SessionExpression) | [Files](https://bitbucket.org/bandrewfox/exprdb_docs/wiki/SessionExprFiles)
+[Home](Home) | [Expression Sessions](SessionExpression) | [Files](SessionExprFiles)
 
 # Series info [expr.series_info.csv or GEO.series_info.csv]
 

@@ -1,4 +1,4 @@
-[Home](https://bitbucket.org/bandrewfox/exprdb_docs/wiki/Home) | [Expression Sessions](https://bitbucket.org/bandrewfox/exprdb_docs/wiki/SessionExpression)
+[Home](Home) | [Expression Sessions](SessionExpression)
 
 Contents:
 
@@ -22,4 +22,4 @@ There are a few other rows that you may want to edit, and you can do that via th
 
 # Save changes to app
 
-If you are preparing the dataset for the initial database load, then proceed through the [other steps as planned](https://bitbucket.org/bandrewfox/exprdb_docs/wiki/SessionExpression). However, if you have already loaded the data, and you are coming back to edit this file in order to submit new changes, then you need to go to "Load Data from session into app" on the wizard page and then pick the "update_series_using_session_id_and_sample_ids" link to synchronize the changes you made in the text files in the session and push them into the SQL portion of the app.
+If you are preparing the dataset for the initial database load, then proceed through the [other steps as planned](SessionExpression). However, if you have already loaded the data, and you are coming back to edit this file in order to submit new changes, then you need to go to "Load Data from session into app" on the wizard page and then pick the "update_series_using_session_id_and_sample_ids" link to synchronize the changes you made in the text files in the session and push them into the SQL portion of the app.

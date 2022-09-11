@@ -1,8 +1,8 @@
-[Home](https://bitbucket.org/bandrewfox/exprdb_docs/wiki/Home) | [Expression Sessions](https://bitbucket.org/bandrewfox/exprdb_docs/wiki/SessionExpression)
+[Home](Home) | [Expression Sessions](SessionExpression)
 
 # GEO session
 
-[Create a new session](https://bitbucket.org/bandrewfox/exprdb_docs/wiki/SessionCreate) by selecting "Process GEO data"
+[Create a new session](SessionCreate) by selecting "Process GEO data"
 
 ![new-session-choices.png](/images/3541574709-new-session-choices.png)
 
@@ -38,9 +38,9 @@ If the GEO entry has expression data in its "series_matrix" file (which was down
 
 ### 3B. No data in GEO entry
 
-If the GEO entry does not have expression data in its "series_matrix" file, then you will see this page. The red arrows show which pages you get after clicking those links. You will need to click the blue button to extract the sample annotations into a [GEO.samples.csv file](https://bitbucket.org/bandrewfox/exprdb_docs/wiki/SessionRegFileSamplesCsv). Then you will need to go back to this page and click one of the other links in order to either grab an expression matrix from a custom URL that you supply, or to upload an expression matrix file from your computer. Either of those uploads will end up as a GEO.expr.txt registered file in this session. Once it is here, then you can [follow these directions to modify the expression matrix](https://bitbucket.org/bandrewfox/exprdb_docs/wiki/SessionExpression#markdown-header-modify-expression-matrix). 
+If the GEO entry does not have expression data in its "series_matrix" file, then you will see this page. The red arrows show which pages you get after clicking those links. You will need to click the blue button to extract the sample annotations into a [GEO.samples.csv file](SessionRegFileSamplesCsv). Then you will need to go back to this page and click one of the other links in order to either grab an expression matrix from a custom URL that you supply, or to upload an expression matrix file from your computer. Either of those uploads will end up as a GEO.expr.txt registered file in this session. Once it is here, then you can [follow these directions to modify the expression matrix](SessionExpression#markdown-header-modify-expression-matrix). 
 
 ![geo-step3-no-expr.png](/images/2875389516-geo-step3-no-expr.png)
 
 ## Proceed to manipulating and calculating
-After these 3 steps, you should have the three required files of a typical expression session: a [series info file](https://bitbucket.org/bandrewfox/exprdb_docs/wiki/SessionRegFileSeriesInfoCsv), a [sample annotation file](https://bitbucket.org/bandrewfox/exprdb_docs/wiki/SessionRegFileSamplesCsv) and, **if there was a full series matrix file in GEO**, then you’ll also have a [gene expression matrix](https://bitbucket.org/bandrewfox/exprdb_docs/wiki/SessionRegFileExprTxt) file. Go back to the [Expression Sessions](https://bitbucket.org/bandrewfox/exprdb_docs/wiki/SessionExpression) page to read more about the next steps.
+After these 3 steps, you should have the three required files of a typical expression session: a [series info file](SessionRegFileSeriesInfoCsv), a [sample annotation file](SessionRegFileSamplesCsv) and, **if there was a full series matrix file in GEO**, then you’ll also have a [gene expression matrix](SessionRegFileExprTxt) file. Go back to the [Expression Sessions](SessionExpression) page to read more about the next steps.

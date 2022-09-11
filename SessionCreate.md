@@ -1,4 +1,4 @@
-[Home](https://bitbucket.org/bandrewfox/exprdb_docs/wiki/Home)
+[Home](Home)
 
 # Create a New Session
 

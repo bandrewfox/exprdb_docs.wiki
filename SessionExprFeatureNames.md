@@ -1,4 +1,4 @@
-[Home](https://bitbucket.org/bandrewfox/exprdb_docs/wiki/Home) | [Expression Sessions](https://bitbucket.org/bandrewfox/exprdb_docs/wiki/SessionExpression)
+[Home](Home) | [Expression Sessions](SessionExpression)
 
 # Modify Feature Names
 

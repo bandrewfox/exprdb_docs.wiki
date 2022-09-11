@@ -1,4 +1,4 @@
-[Home](https://bitbucket.org/bandrewfox/exprdb_docs/wiki/Home) | [Expression Sessions](https://bitbucket.org/bandrewfox/exprdb_docs/wiki/SessionExpression)
+[Home](Home) | [Expression Sessions](SessionExpression)
 
 Here is a screenshot of the options for dealing with the backup and viewing all the session files:
 
