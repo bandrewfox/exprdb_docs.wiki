@@ -17,7 +17,7 @@ Here are some pages to help the new and experienced user with the app:
 * Gene search
 * Dataset focused search
 * Advanced search
-* [New feature Updates](Updates:-New-Features)
+* [New feature Updates](https://github.com/bandrewfox/exprdb_docs/wiki/Updates:-New-Features)
 
 ## Superuser guide
 
