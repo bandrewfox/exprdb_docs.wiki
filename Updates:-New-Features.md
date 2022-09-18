@@ -79,6 +79,5 @@ Example:
 
 * PCA: point shapes can be selected with a drop-down
 * PCA: gene loadings are saved to a file automatically when a new PCA is calculated. If you have already performed the PCA and want to re-calculate in order to get the gene loadings, then you can either change one of the PCA options, or you can delete the PCA coordinate files from the session.
-* additional dataset links can be show by configuring the .env file, see template.env for an example.
-* programmatic interations with the app via R: check out this package: https://github.com/bandrewfox/needleutils
+* programmatic interactions with the app via R: check out this package: https://github.com/bandrewfox/needleutils
 * Export .rnk files: In a general way, you can extract columns from session files from the "View, Edit and Download" page of the session. If a file has the "extract_column" link then click that and choose which column you want to extract.
