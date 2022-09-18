@@ -12,7 +12,7 @@ The standard boxplot + jitter points page shows the gene expression of every sam
 
 For differential expression testing and generating the log fold-change and FDR scores, the standard limma model is a two-group comparison. A new feature is to run limma using a numeric factor rather than a categorical one. From the "Perform Calculations" page in the sessions, there is a new link under the "two group calcs" link called "continuous calc." That is where you can run the limma model on either the expr.txt file directly, or on the previously generated voom object. The adjusted P-value from that model will be saved as the FDR and the spearman rho will also be saved and will be loaded into the app when you choose "add new scores" in the "Load data" link of the session wizard page. The pearson correlation is also saved in the text output file in case you want to make scatterplots (found in the "Perform calculations" page).
 
-### future: discretize a numeric sample annotation
+### [future] discretize a numeric sample annotation
 
 [Not implemented yet] From the session wizard page, use the "edit series or sample annotations" link, and then the first bullet has a link to edit the columns of the sample annotations called "col_edit." On the next page, choose the column name of the numeric annotations and then in the next drop-down, select "discretize." On the following page you can choose how many groups and/or the cut points.
 
@@ -28,7 +28,7 @@ The Needle Genomics Gene Atlas has not been fully optimized or tested with large
 
 However, if your main goal is to allow users to make dotplots, then you can load a special "summarized" expression matrix rather than the full matrix of all genes and all cells. The summarized version also has requirements for the sample annotations. These summarized files are much smaller and faster to load and explore with the app. Additionally, the dotplot will be the default plot for these summarized datasets.
 
-I have some R code available to convert a standard expression matrix to a summarized matrix and the samples.csv file. The code is in dotplot.R which you can get if you generate a dotplot and then show the details, look for a function called "make_summary_files."
+I have some R code available to convert a standard expression matrix to a summarized matrix and the samples.csv file. The code is in dotplot.R which you can get if you generate a dotplot and then show the details, look for a function called "make_summary_files." If you want to see a working example with a bulk RNA-seq data, then look at the demo atlas and view the files in the session named "[GSE107011_Monaco_immune_cells_summarized](https://demo.needlegenomics.com/sessions/view_files?cur_session=37S0PH)"
 
 If you'd rather use seurat's dotplot function to generate the data object, then you need to reshape it to work in the app. Here is the format of the expression matrix (expr.expr.txt) and sample annotation file (expr.samples.csv):
 
@@ -48,9 +48,9 @@ Two very important things:
 * there is a new key called "default_plot_type" and you need to set its value as "dotplot" in order for the default plot to be the dotplot. If you "edit core rows" of the series_info file, then there is now a field called default_plot_type where you can type "dotplot"
 
 
-## Attaching Files to Datasets (series)
+## Attaching files to a series
 
-From the session wizard, if you click "View, Edit and Download files" on the right, there is a link at the top called "Upload additional files." From there, one of the choices is "docs" and in that row you can specify the name of the file as you want it displayed in the app -- just replace XYZ.xyz with your filename and extension (be sure to keep the "docs/" part in there). Then click "go" and you can upload a file from your computer. General users will be able to see and download these files from the dataset details page.
+From the session wizard, if you click "View, Edit and Download files" on the right, there is a link at the top called "Upload additional files." From there, one of the choices is "docs" and in that row you can specify the name of the file as you want it displayed in the app -- just replace XYZ.xyz with your filename and extension (be sure to keep the "docs/" part in there). Then click "go" and you can upload a file from your computer. General users will be able to see and download these files from the series details page.
 
 ## Viewing boxplots of multiple genes
 
@@ -62,7 +62,20 @@ Below the boxplot is a new button next to "show this plot for many genes" which 
 
 Add up to 6 genes in a single plot
 
-## Others
+## Custom links
+
+If you are the administrator and you would like your users to have extra links available on the molecule page, then you can add the link information in the .env file. The new entry in the .env file has to be a single line which begins with "EXTRA_LINKS=" and then a comma separated string of links after that. In the links, a few variables are recognized in order to tell the app what values to put into the links:
+
+* [NAME] in link will be substituted by name of gene on page
+* [GeneID] in link (or other key names from uniprot) will be substituted
+* (link name) in parenthesis after the link will be the hyperlinked string
+
+Example:
+
+    EXTRA_LINKS=https://omim.org/search?search=[NAME]&index=geneMap(OMIM search),http://www.ncbi.nlm.nih.gov/gene/[GeneID](Entrez Gene),http://www.ebi.ac.uk/interpro/entry/[InterPro](InterPro)
+
+
+## Other new features
 
 * PCA: point shapes can be selected with a drop-down
 * PCA: gene loadings are saved to a file automatically when a new PCA is calculated. If you have already performed the PCA and want to re-calculate in order to get the gene loadings, then you can either change one of the PCA options, or you can delete the PCA coordinate files from the session.
