@@ -81,3 +81,37 @@ Example:
 * PCA: gene loadings are saved to a file automatically when a new PCA is calculated. If you have already performed the PCA and want to re-calculate in order to get the gene loadings, then you can either change one of the PCA options, or you can delete the PCA coordinate files from the session.
 * programmatic interactions with the app via R: check out this package: https://github.com/bandrewfox/needleutils
 * Export .rnk files: In a general way, you can extract columns from session files from the "View, Edit and Download" page of the session. If a file has the "extract_column" link then click that and choose which column you want to extract.
+
+# Sept - Dec 2022
+
+## GEO accession is hyperlinked
+
+If you have a row in your GEO.series_info.csv file which has a key of "geo_accession" with the GSE id as the value, then it will be hyperlinked to GEO on the series details page. Additionally, if you use the Wizard to load a new GEO dataset, then the geo_accession field will be automatically filled.
+
+## Z-scores for gene sets
+
+The default algorithm for using a gene set to calculate a score for plotting is to take the weighted mean (each gene can be assigned a numeric weight which is just 1.0 if unspecified). Now, if you go to the gene set page (from the Settings page) and pick a gene set collection, you can change the algorithm type to be "Z-score."
+
+## Series Permissions and Labels
+
+Previously, you have been able to assign labels to a series and also restrict access to a series using a mix of pages which are part of the app along with some django/DRF admin pages. So, it was a little clunky and confusing. There are now a more consistent and easier to navigate set of pages to assign labels or permissions to a series. To access from the Settings page, click "series permissions" or "series labels."
+
+A label is useful on the main datasets page if you want to filter to a subset of all datasets. Another place where labels are useful is from the Gene Details page, before the table of expression scores, there is a link to the label (called "Dataset collection") which will show a page of plots with the current gene in all of the datasets/series with that label.
+
+Permissions: the key concept here is a "permission set" which has: a name, a list of series which are part of the set, a list of users and a list of user groups. So, any of the users who have been individually included in the permission set, or part of a user group can access all of the series/datasets in the permission set. It is still a little clunky to create a user group, and there is a link on the permission set page to go to the django admin panel to create users and user groups and assign a user to a user group.
+
+## Sample annotation plots
+
+From the series details page there is a link in the "Analysis" section called "Sample annotation plots." Here you can view the distributions of the annotations or plot them against each other.
+
+## P-values on boxplots
+
+There is a textarea on the form on the left where you can add pairs of groups for a Wilcoxon P-value. Each line in the textare is two numbers separated by a hyphen. The numbers refer to the groups in the boxplot. This will not work until I add ggpubr to the docker instance [not done as of nov 28 2022]
+
+## Remove low expressed genes
+
+In the Session Wizard under "Matrix modifications" if you use the "Pick Features" option, you can choose a threshold for removing low expressed features. (If you would rather keep these genes in the expression matrix and just remove them when running limma, let me know and I can add that option instead).
+
+
+
+
