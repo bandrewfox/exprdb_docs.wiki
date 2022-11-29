@@ -12,9 +12,9 @@ The standard boxplot + jitter points page shows the gene expression of every sam
 
 For differential expression testing and generating the log fold-change and FDR scores, the standard limma model is a two-group comparison. A new feature is to run limma using a numeric factor rather than a categorical one. From the "Perform Calculations" page in the sessions, there is a new link under the "two group calcs" link called "continuous calc." That is where you can run the limma model on either the expr.txt file directly, or on the previously generated voom object. The adjusted P-value from that model will be saved as the FDR and the spearman rho will also be saved and will be loaded into the app when you choose "add new scores" in the "Load data" link of the session wizard page. The pearson correlation is also saved in the text output file in case you want to make scatterplots (found in the "Perform calculations" page).
 
-### [future] discretize a numeric sample annotation
+### Discretize a numeric sample annotation
 
-[Not implemented yet] From the session wizard page, use the "edit series or sample annotations" link, and then the first bullet has a link to edit the columns of the sample annotations called "col_edit." On the next page, choose the column name of the numeric annotations and then in the next drop-down, select "discretize." On the following page you can choose how many groups and/or the cut points.
+From the session wizard page, use the "edit series or sample annotations" link, and then the first bullet has a link to edit the columns of the sample annotations called "col_edit." On the next page, choose the column name of the numeric annotations and then in the next drop-down, select "make a new column by splitting numeric data into equal groups." On the following page you can choose how many groups. After that step, the samples.csv is updates so you need to update the database with the new sample annotation (from the session wizard click "Load data from session into app" then "update series using session id and sample ids").
 
 ## Dotplots
 
@@ -56,11 +56,11 @@ From the session wizard, if you click "View, Edit and Download files" on the rig
 
 ### Manyplots
 
-Below the boxplot is a new button next to "show this plot for many genes" which opens a little form where you can paste many gene names. When you click "show plots" it will go to a new page and make a new boxplot for all of those genes. Those plots will be configured exactly as the plot which is showing when you click "show plots." 
+Below the boxplot is a new button next to "show this plot for many genes" which opens a little form where you can paste many gene names. When you click "show plots" it will go to a new page and make a new separate boxplot for each of those genes. Those plots will be configured exactly as the plot which is showing when you click "show plots." 
 
-### [Future] Facet
+### Facet
 
-Add up to 6 genes in a single plot
+Follow the directions in the previous paragraph, but then click "show combined (faceted)" instead in order to get a single plot with the different genes faceted. Note that some plot options are not allowed with facets: add % nonzero labels, use gene or gene set for grouping, or showing random gene values as a group.
 
 ## Custom links
 
