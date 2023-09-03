@@ -113,5 +113,31 @@ There is a textarea on the form on the left where you can add pairs of groups fo
 In the Session Wizard under "Matrix modifications" if you use the "Pick Features" option, you can choose a threshold for removing low expressed features. (If you would rather keep these genes in the expression matrix and just remove them when running limma, let me know and I can add that option instead).
 
 
+# Aug/Sept 2023
 
+## On the series Details page
+
+* if a value in the key/value pair is a full URL with "http://" or "https://" then it will be hyperlinked and shown above the details button
+* If a value is a link to a URL which is a jpeg or png file (can be an external URL or a Needle Url, it just has to end in "jpg/png/jpeg", then it will show the image inline (using html "img src" tag)
+* Any session file attachments which are images are shown inline "img src"
+* File attachments are visible to non-logged in users, assuming they have permission to view the associated series
+
+## dotplots
+
+* relative size for max value of percent positive
+* default color is blue
+
+## P-value changes on boxplot
+
+* Checkbox option to use stars (*, **, *** ) instead of value
+* rotation consistency for ordering of pairs
+* defaults for default_add_pvals or default_show_pvals_as_stars allowed in series_info.csv
+* Kruzkal-Wallis can be added by using "all" instead of or in addition to a hyphenated pair of integers -- but I couldn't get the Kruzkal Wallis label to show up when the plot is rotated
+* Added P-value option to annotation plots (only in mode with boxplots in vertical - ie numeric y-axis and categorical x-axis). I didn't add in the option to have p-values as stars since I thought people would do less Pvalue hacking with sample annotations than genes, but let me know if you like the *, **, *** star options.
+
+## Others
+
+* Add a new grouping in _ summary _ dotplots (eg. cell type on y-axis and disease on x-axis). This also works with multiple genes. 
+* In the correlation search, added spearman option and a new option for showing pvals as a separate column. I also added the spearman option for the scatterplot so that the value in the plot will match the one in the table.
+* Added a "dodge" checkbox option to the boxplot page which will dodge the points and the boxes by the "color by" selection. I tried dodging with a new sample annotation column, but then got weird results if "dodge by" and "color by" were not the same sample annotation.
 
