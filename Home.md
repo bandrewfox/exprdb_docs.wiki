@@ -6,9 +6,9 @@ These collaborative docs will help the user, superuser and sysadmin to work with
 
 There are several ways to install the app, and we have some docs to help with each approach:
 
-* standalone instance (AWS): https://github.com/bandrewfox/exprdb_docs/blob/master/INSTALL.linux2-AWS.md
-* docker: https://github.com/bandrewfox/exprdb_docs/blob/master/INSTALL.docker.md
-* your dev environment: https://github.com/bandrewfox/exprdb_docs/blob/master/INSTALL.centos_Celg.md
+* [standalone instance (AWS)](https://github.com/bandrewfox/exprdb_docs/blob/master/INSTALL.linux2-AWS.md)
+* [docker compose](https://github.com/bandrewfox/exprdb_docs/wiki/Install-via-docker-compose)
+* [your dev environment](https://github.com/bandrewfox/exprdb_docs/blob/master/INSTALL.centos_Celg.md)
 
 ## User guide
 
