@@ -3,8 +3,8 @@
 This document helps you to install the app on an Amazon 2 linux instance as a connected set of three docker containers, 
 using 'docker compose' to start them together and create a network between them:
 
-* django (can use either uwsgi or apache to run the webserver)
-* mysql (can use AWS RDS if you prefer)
+* django (this container will use either uwsgi or apache to run the webserver)
+* mysql (you can use AWS RDS if you prefer)
 * R/bioconductor with simple flask app to run R scripts
 
 See these code locations for the Dockerfile and docker compose config:
