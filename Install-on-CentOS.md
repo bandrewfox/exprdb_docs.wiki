@@ -57,23 +57,47 @@ For the python configure script, I tried --enable-shared which I thought would a
     # setup build and local directories
     atlas
     cd ~/
-    mkdir ~/.local
+    mkdir ~/.local311
     mkdir ~/downloads
     mkdir ~/build
     
-    # get Python source, build it and install
+    # get sqlite so that we can test the code
     cd ~/downloads
-    wget https://www.python.org/ftp/python/2.7.16/Python-2.7.16.tgz
+    wget https://www.sqlite.org/2025/sqlite-autoconf-3490100.tar.gz
     cd ~/build
-    tar zxvf ~/downloads/Python-2.7.16.tgz
-    cd Python-2.7.16
-    ./configure --enable-optimzations --prefix=$HOME/.local CFLAGS=-fPIC CXXFLAGS=-fPIC
+    tar zxvf ~/downloads/sqlite-autoconf-3490100.tar.gz
+    cd sqlite-autoconf-3490100/
+    ./configure --prefix=/usr/local/geneatlas/.local311/
     make
     make install
 
-    # download and install pip
+    # python requires a newer version of openssl not available on my CentOS version
+    cd ~/downloads/
+    wget https://www.openssl.org/source/openssl-1.1.1w.tar.gz
+    cd ~/build/
+    tar zxvf ~/downloads/openssl-1.1.1w.tar.gz
+    ./config --prefix=$HOME/.local311 --openssldir=$HOME/.local311
+    make -j$(nproc)
+    make install
+    # verify
+    export LD_LIBRARY_PATH="$HOME/.local311/lib:$LD_LIBRARY_PATH"
+    $HOME/.local311/bin/openssl version -v
+
+    # get Python source, build it and install
+    cd ~/downloads
+    wget https://www.python.org/ftp/python/3.11.9/Python-3.11.9.tgz
     cd ~/build
-    wget --no-check-certificate https://bootstrap.pypa.io/get-pip.py -O - | $HOME/.local/bin/python - --user
+    tar zxvf ~/downloads/Python-3.11.9.tgz
+    cd Python-3.11.9
+    LD_RUN_PATH=$HOME/.local311/lib ./configure LDFLAGS="-L${HOME}/.local311/lib" CPPFLAGS="-I${HOME}/.local311/include" --enable-loadable-sqlite-extensions --enable-optimizations --with-openssl=$HOME/.local311 --prefix=$HOME/.local311 CFLAGS=-fPIC CXXFLAGS=-fPIC
+    make
+    make install
+    # make sure it worked
+    export PATH=$HOME/.local311/bin:$PATH
+    python3
+
+    # make sure pip3 is here:
+    ~/.local311/bin/pip3 --version
     
 ### Configure apache and install mod_wsgi
 
@@ -117,14 +141,14 @@ Perform the installation when signed into the 'geneatlas' account so that it is 
     ./configure --prefix=$HOME/.local
     make
     make install
+    
+    # start R as user 'geneatlas'
+    R
 	
-	# start R as user 'geneatlas'
-	R
-	
-	# install packages (choose any USA mirrors when it asks)
+    # install packages (choose any USA mirrors when it asks)
     # in the future, I should use the R package manager for these pacakges
-	install.packages("httr")
-	install.packages("ggplot2")
+    install.packages("httr")
+    install.packages("ggplot2")
     install.packages("gplots")
     install.packages("png")
     install.packages("gridExtra")
@@ -181,22 +205,21 @@ Brian: in order to add it to the bitbucket, go here: https://bitbucket.org/bandr
     
 #### Make some additional directories for the django app
 
-	# make the static and media directories as user 'geneatlas'
+    # make the static and media directories as user 'geneatlas'
     atlas
     cd /var/www
-	mkdir dj_static
-	mkdir dj_media
-	mkdir dj_media/tmp_debug
-	mkdir dj_media/rplots_tmp
-	mkdir dj_media/tmp_sessions
+    mkdir dj_static
+    mkdir dj_media
+    mkdir dj_media/tmp_debug
+    mkdir dj_media/rplots_tmp
+    mkdir dj_media/tmp_sessions
     mkdir log
-    
     
 #### Add python packages using pip
 
     atlas
     cd /var/www/exprdb
-	pip install -r requirements.txt
+    pip3 install -r requirements.txt
     
     
 #### Configure the apache VirtualHost for django
