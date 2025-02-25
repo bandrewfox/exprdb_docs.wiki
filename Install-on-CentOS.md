@@ -92,32 +92,32 @@ For the python configure script, I tried --enable-shared which I thought would a
     LD_RUN_PATH=$HOME/.local311/lib ./configure LDFLAGS="-L${HOME}/.local311/lib" CPPFLAGS="-I${HOME}/.local311/include" --enable-loadable-sqlite-extensions --enable-optimizations --with-openssl=$HOME/.local311 --prefix=$HOME/.local311 CFLAGS=-fPIC CXXFLAGS=-fPIC
     make
     make install
-    # make sure it worked
-    export PATH=$HOME/.local311/bin:$PATH
-    python3
 
-    # make sure pip3 is here:
-    ~/.local311/bin/pip3 --version
+    # add these two lines to .bash_profile, EXIT AND re-enter a shell
+    export PATH=$HOME/.local311/bin:$PATH
+    export PYTHONPATH=$HOME/.local311/
+
+    # make sure it worked
+    python3 -V
+    pip3 -V
     
 ### Configure apache and install mod_wsgi
 
 This was a little tricky - you have to compile python with fPIC flags and then make sure that you edit the Makefile so it doesn't try and install to the default location.
 
     # create the .local/httpd_modules directory so that apache can load our new mod_wsgi
-    mkdir /usr/local/geneatlas/.local/httpd_modules    
+    mkdir /usr/local/geneatlas/.local311/httpd_modules    
     
     # build mod_wsgi
-    atlas
-    cd ~/downloads
-    wget https://github.com/GrahamDumpleton/mod_wsgi/archive/4.6.5.tar.gz -O modwsgi-4.6.5.tar.gz
+    wget https://github.com/GrahamDumpleton/mod_wsgi/archive/refs/tags/5.0.2.tar.gz -O ~/downloads/modwsgi-5.0.2.tar.gz
     cd ~/build
-    tar zxvf ~/downloads/modwsgi-4.6.5.tar.gz
-    cd modwsgi-4.6.5
-    ./configure --with-python=$HOME/.local/bin/python --prefix=$HOME/.local --exec_prefix=$HOME/.local
+    tar zxvf ~/downloads/modwsgi-5.0.2.tar.gz
+    cd mod_wsgi-5.0.2
+    ./configure --with-python=$HOME/.local311/bin/python3 --prefix=$HOME/.local311 --exec_prefix=$HOME/.local311
     make
     
     # change Makefile line to install to a .local location
-    sed -i "/^LIBEXECDIR/c\LIBEXECDIR = /usr/local/geneatlas/.local/httpd_modules" Makefile
+    sed -i "/^LIBEXECDIR/c\LIBEXECDIR = /usr/local/geneatlas/.local311/httpd_modules" Makefile
     # confirm
     grep LIBEXECDIR Makefile
     
@@ -125,7 +125,7 @@ This was a little tricky - you have to compile python with fPIC flags and then m
     make install
 
     # make sure this is the only line in the 10-wsgi.conf file in the modules location
-    echo "LoadModule wsgi_module /usr/local/geneatlas/.local/httpd_modules/mod_wsgi.so" > /etc/httpd/conf.modules.d/10-wsgi.conf
+    echo "LoadModule wsgi_module /usr/local/geneatlas/.local311/httpd_modules/mod_wsgi.so" > /etc/httpd/conf.modules.d/10-wsgi.conf
     
 
 ### Install R and some packages
