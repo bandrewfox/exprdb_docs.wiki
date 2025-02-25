@@ -63,10 +63,10 @@ For the python configure script, I tried --enable-shared which I thought would a
     
     # get sqlite so that we can test the code
     cd ~/downloads
-    wget https://www.sqlite.org/2025/sqlite-autoconf-3490100.tar.gz
+    wget https://www.sqlite.org/2025/sqlite-autoconf-3450300.tar.gz
     cd ~/build
-    tar zxvf ~/downloads/sqlite-autoconf-3490100.tar.gz
-    cd sqlite-autoconf-3490100/
+    tar zxvf ~/downloads/sqlite-autoconf-3450300.tar.gz
+    cd sqlite-autoconf-3450300/
     ./configure --prefix=/usr/local/geneatlas/.local311/
     make
     make install
@@ -89,13 +89,15 @@ For the python configure script, I tried --enable-shared which I thought would a
     cd ~/build
     tar zxvf ~/downloads/Python-3.11.9.tgz
     cd Python-3.11.9
-    LD_RUN_PATH=$HOME/.local311/lib ./configure LDFLAGS="-L${HOME}/.local311/lib" CPPFLAGS="-I${HOME}/.local311/include" --enable-loadable-sqlite-extensions --enable-optimizations --with-openssl=$HOME/.local311 --prefix=$HOME/.local311 CFLAGS=-fPIC CXXFLAGS=-fPIC
+    export LD_RUN_PATH="$HOME/.local311/lib"
+    ./configure LDFLAGS="-L${HOME}/.local311/lib" CPPFLAGS="-I${HOME}/.local311/include" --enable-loadable-sqlite-extensions --enable-optimizations --with-openssl=$HOME/.local311 --prefix=$HOME/.local311 CFLAGS=-fPIC CXXFLAGS=-fPIC
     make
     make install
 
     # add these two lines to .bash_profile, EXIT AND re-enter a shell
     export PATH=$HOME/.local311/bin:$PATH
     export PYTHONPATH=$HOME/.local311/
+    export LD_RUN_PATH=$HOME/.local311/lib
 
     # make sure it worked
     python3 -V
