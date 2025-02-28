@@ -94,10 +94,15 @@ For the python configure script, I tried --enable-shared which I thought would a
     make
     make install
 
+    # make a virtual env
+    ~/.local311/bin/python3 -m venv ~/venv
+    source venv/bin/activate
+
+    ### don't do this, use venv instead
     # add these two lines to .bash_profile, EXIT AND re-enter a shell
-    export PATH=$HOME/.local311/bin:$PATH
-    export PYTHONPATH=$HOME/.local311/
-    export LD_RUN_PATH=$HOME/.local311/lib
+    # export PATH=$HOME/.local311/bin:$PATH
+    # export PYTHONPATH=$HOME/.local311/
+    # export LD_RUN_PATH=$HOME/.local311/lib
 
     # make sure it worked
     python3 -V
@@ -108,18 +113,20 @@ For the python configure script, I tried --enable-shared which I thought would a
 This was a little tricky - you have to compile python with fPIC flags and then make sure that you edit the Makefile so it doesn't try and install to the default location.
 
     # create the .local/httpd_modules directory so that apache can load our new mod_wsgi
-    mkdir /usr/local/geneatlas/.local311/httpd_modules    
+    # mkdir /usr/local/geneatlas/.local311/httpd_modules
+    mkdir ~/venv/httpd_modules
     
     # build mod_wsgi
     wget https://github.com/GrahamDumpleton/mod_wsgi/archive/refs/tags/5.0.2.tar.gz -O ~/downloads/modwsgi-5.0.2.tar.gz
     cd ~/build
     tar zxvf ~/downloads/modwsgi-5.0.2.tar.gz
     cd mod_wsgi-5.0.2
-    ./configure --with-python=$HOME/.local311/bin/python3 --prefix=$HOME/.local311 --exec_prefix=$HOME/.local311
+    # not neede when in venv: ./configure --with-python=$HOME/.local311/bin/python3 --prefix=$HOME/.local311 --exec_prefix=$HOME/.local311
+    ./configure
     make
     
     # change Makefile line to install to a .local location
-    sed -i "/^LIBEXECDIR/c\LIBEXECDIR = /usr/local/geneatlas/.local311/httpd_modules" Makefile
+    sed -i "/^LIBEXECDIR/c\LIBEXECDIR = /usr/local/geneatlas/venv/httpd_modules" Makefile
     # confirm
     grep LIBEXECDIR Makefile
     
@@ -127,8 +134,10 @@ This was a little tricky - you have to compile python with fPIC flags and then m
     make install
 
     # make sure this is the only line in the 10-wsgi.conf file in the modules location
-    echo "LoadModule wsgi_module /usr/local/geneatlas/.local311/httpd_modules/mod_wsgi.so" > /etc/httpd/conf.modules.d/10-wsgi.conf
+    echo "LoadModule wsgi_module /usr/local/geneatlas/venv/httpd_modules/mod_wsgi.so" > /etc/httpd/conf.modules.d/10-wsgi.conf
     
+    # edit this file too:
+    vi /etc/httpd/conf.d/geneatlas.conf
 
 ### Install R and some packages
 Perform the installation when signed into the 'geneatlas' account so that it is easy for the atlas user to add new packages to the default R location without needing sudo privaleges. An older version of R may exist already on the machine, but ignore it.
