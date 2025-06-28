@@ -48,6 +48,8 @@ The new instance needs docker and git to be installed.
     # connect to your running instance
     ssh -i mykey.pem ec2-user@1.2.3.4
 
+If you are using Amazon Linux 2, then use yum and amazon-linux-extras to install:
+
     # apply updates
     sudo yum update -y
 
@@ -57,6 +59,19 @@ The new instance needs docker and git to be installed.
     # install git (try the first, if that doesn't work, do the second one)
     sudo amazon-linux-extras install -y git
     sudo yum install -y git
+
+If you are using Amazon Linux 2023, then use dnf instead:
+
+    # apply updates
+    sudo dnf update -y
+
+    # install docker
+    sudo dnf install -y docker
+    
+    # install git
+    sudo dnf install -y git
+
+Now continue setting up docker
     
     # give ec2-user permission to start/stop docker containers
     sudo usermod -a -G docker ec2-user
