@@ -87,12 +87,16 @@ Now continue setting up docker
     ssh -i mykey.pem ec2-user@1.2.3.4
     docker info   # this should now work with no errors
     
-    # install docker compose [deprecated - can just use built in version of docker compose now]
-    # visit this site to get most recent version: https://docs.docker.com/compose/install/
-    # sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
-    # sudo chmod +x /usr/local/bin/docker-compose
-    # confirm this works, displays version
-    # docker-compose --version
+    # Amazon Linux 2023 needs to install docker compose [Am Linux 2 - can just use built in version of docker compose]
+    # visit this site to get most recent version: https://github.com/docker/compose/releases
+    # make the plugin dir
+    mkdir -p ~/.docker/cli-plugins
+    # download
+    curl -SL https://github.com/docker/compose/releases/download/v2.33.1/docker-compose-linux-x86_64 -o ~/.docker/cli-plugins/docker-compose
+    # change to exec
+    chmod +x ~/.docker/cli-plugins/docker-compose
+    # confirm
+    docker compose version
 
 ## mount the EBS volume
 
