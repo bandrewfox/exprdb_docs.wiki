@@ -22,9 +22,9 @@ Launch a new instance with these settings:
 * (Step 2) Instance Types:
     * t3a.2xlarge (32 GB RAM, 8vCPUs, $0.30/hr) [or t3 for an extra 10% cost]  
     * t3a.xlarge (16 GB RAM, 4vCPUs, $0.15/hr) [or t3 for an extra 10% cost]
+    * r6a.xlarge (32 GB RAM, 2vCPUs, $0.22/hr) - about 2-3x faster than t3a.2xlarge
 * (Step 3) Instance details: use defaults, or adjust as needed
-* (Step 4) Storage: increase root volume to 30 GB, add EBS volume of 50-80 GB. Use gp2, or 
-can use provisioned for better performance on the EBS volume. Note the device mount location (eg. /dev/sdb)
+* (Step 4) Storage: increase root volume to 30 GB, add EBS volume of 50-80 GB. Use gp3. Note the device mount location (eg. /dev/sdb)
 * (Step 5) Tags: up to you
 * (Step 6) Security Groups: configure as needed for your networking needs
 * (Review)
@@ -107,20 +107,26 @@ for a faster EBS.
     # Make sure this symbolic link [get the real /dev/... name from the EC2 console]
     file -s /dev/sdb
 
-    # Make the filesystem on that disk [this is destructive]
-    sudo mkfs -t ext4 /dev/sdb
+    # Make the filesystem on that disk [this is destructive - make sure previous step returns "data"]
+    sudo mkfs.xfs -f -m crc=1,finobt=1 /dev/nvme5n1
 
     # mount the formatted volume to this instance at: /mnt/atlas
     sudo mkdir /mnt/atlas
     sudo mount /dev/sdb /mnt/atlas
     
     # confirm the disk is mounted and has right amount of space
-    lsblk
+    sudo lsblk
     df -h
+
+    # get UUID for attached volumes
+    sudo blkid /dev/nvme?n1
     
     # add mount command to /etc/fstab so it is mounted when instance starts up next time
-    grep atlas /etc/mtab  # just make sure this shows the line you want to add to /etc/fstab
-    sudo sh -c 'grep atlas /etc/mtab >> /etc/fstab'
+    sudo vi /etc/fstab
+
+    # should add in the UUID to fstab so each line looks like this
+    UUID=35e0f4fe-ce84-...  /mnt/docker  ext4  defaults,nofail,x-systemd.device-timeout=10  0 2
+    UUID=7859bd6b-8c29-...  /mnt/demo   ext4  defaults,nofail,x-systemd.device-timeout=10  0 2
     tail /etc/fstab  # confirm it is there
 
     # make the EFS volume mount point owner by the non-root user
