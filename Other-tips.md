@@ -20,6 +20,37 @@ These instructions are a couple years old and need updating
     sudo sh -c 'grep site1 /etc/mtab >> /etc/fstab'
     cat /etc/fstab
 
+### Build a new site
+
+    sudo chown ec2-user:ec2-user /mnt/site1
+    cd /mnt/site1/exprdb
+    git clone exprdb
+    cp exprdb/conf/docker/template.env .env
+    cd /mnt/site1
+    ln -s exprdb/.env .env
+    vi .env
+
+
+### to increase the size of the volume:
+
+* make a snapshot in ec2 console
+* increase volume size in ec2 console
+* lsblk to confirm the volume is larger than 'df -h' says
+* sudo resize2fs /dev/nvme5n1
+
+## Get a new subdomain certificate
+
+    cd /mnt/revproxy/code
+    ./list_certificates.sh
+    ./update_cert.sh --base-domain needlegenomics.com --domains "site1 site2 site2" --email my@email.com
+
+    # to renew cert every 90 days
+    ./renew.sh
+
+## run tests
+
+`docker exec dev_djangoapp_1 python manage.py test feature_api`
+
 
 ## Installing Gemini CLI
 
