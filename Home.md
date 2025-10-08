@@ -9,6 +9,7 @@ There are several ways to install the app, and we have some docs to help with ea
 * [docker compose](https://github.com/bandrewfox/exprdb_docs/wiki/Install-via-docker-compose) *most common*
 * [AWS standalone instance without docker](https://github.com/bandrewfox/exprdb_docs/wiki/Install-on-AWS)
 * [CentOS instance](https://github.com/bandrewfox/exprdb_docs/wiki/Install-on-CentOS)
+* [other tips](https://github.com/bandrewfox/exprdb_docs/wiki/Other-tips) and notes for dev and admin
 
 ## User guide
 
