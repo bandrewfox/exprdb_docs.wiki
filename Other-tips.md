@@ -20,7 +20,22 @@ These instructions are a couple years old and need updating
     sudo sh -c 'grep site1 /etc/mtab >> /etc/fstab'
     cat /etc/fstab
 
-### Build a new site
+### to increase the size of the volume:
+
+* make a snapshot in ec2 console
+* increase volume size in ec2 console
+* lsblk to confirm the volume is larger than 'df -h' says
+* sudo resize2fs /dev/nvme5n1
+
+## Build a new site:
+
+* Create a volume on AWS console and attach it, then follow above instructions to mount it
+* Follow instructions #1 below, be sure to edit the .env file and give a unique set of ports for each set of containers running on this instance.
+* On AWS Route53, add a new A record for the new subdomain
+* Edit `/mnt/revproxy/code/production_nginx/nginx-prod.conf` to add a new section, be sure to update the port
+* Get a new subdomain certificate using instructions #2
+
+Here are the instructions #1:
 
     sudo chown ec2-user:ec2-user /mnt/site1
     cd /mnt/site1/exprdb
@@ -29,16 +44,9 @@ These instructions are a couple years old and need updating
     cd /mnt/site1
     ln -s exprdb/.env .env
     vi .env
+    docker compose -f docker-compose-env.yml up --build
 
-
-### to increase the size of the volume:
-
-* make a snapshot in ec2 console
-* increase volume size in ec2 console
-* lsblk to confirm the volume is larger than 'df -h' says
-* sudo resize2fs /dev/nvme5n1
-
-## Get a new subdomain certificate
+And instructions #2:
 
     cd /mnt/revproxy/code
     ./list_certificates.sh
