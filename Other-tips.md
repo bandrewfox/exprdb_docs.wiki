@@ -55,7 +55,7 @@ And instructions #2:
     # to renew cert every 90 days
     ./renew.sh
 
-## run tests
+## run tests in a running container
 
 `docker exec dev_djangoapp_1 python manage.py test feature_api`
 
@@ -74,4 +74,18 @@ Some [helpful docs](https://github.com/google-gemini/gemini-cli).
     # run gemini CLI
     npx https://github.com/google-gemini/gemini-cli
 
+## upgrading Django major release version or new python
+
+I'm not sure if this is the best way to do this, but it worked for me.
+
+* Copy requirements.txt to requirements.old.txt and make a requirements.txt with the LTS version of Django that you want to use (4.2.17 in this example).
+* optional: to get a newer version of python, go to python.org and install (currently 3.11.9: https://www.python.org/downloads/release/python-3119/)
+* In VS Code (or equiv), make a new virtual environment and then set the interpreter
+* run `pip install Django==4.2.17` (insert you LTS version there)
+* run `python manage.py test browse`, check the error for whichever package is missing
+* run `pip install djangorestframework` with no version specified so that pip will get the right one
+* note which one it installed and then add it to requirements.txt with the version
+* once a test can run without any missing package errors, then fix any deprecated code
+* Repeat testing with all apps and then the full test suite
+* may need to migrate if django made ORM changes: `python manage.py migrate`
 
